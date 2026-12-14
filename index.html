@@ -220,6 +220,20 @@ tr:last-child td{border-bottom:0;font-weight:700;background:var(--bg-soft)}
 .link-btn{all:unset;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--accent);border-bottom:1px solid currentColor}
 .link-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
+#tblWrap table{min-width:0;font-variant-numeric:tabular-nums}
+#tblWrap th,#tblWrap td{padding:.85rem .7rem}
+#tblWrap th{white-space:normal;letter-spacing:.06em;line-height:1.35;vertical-align:bottom}
+@media screen and (max-width:760px){
+  #tblWrap table,#tblWrap tbody,#tblWrap tr,#tblWrap td{display:block;width:100%}
+  #tblWrap thead{display:none}
+  #tblWrap tr{padding:.7rem 0;border-bottom:1px solid var(--border)}
+  #tblWrap tr:last-child{border-bottom:0;background:var(--bg-soft)}
+  #tblWrap td{display:flex;justify-content:space-between;gap:.8rem;padding:.15rem .9rem;border:0;background:transparent;font-size:.8rem}
+  #tblWrap td::before{content:attr(data-l);color:var(--muted);font-weight:400;text-align:left;white-space:normal}
+  #tblWrap td:first-child{font-weight:700;font-size:.95rem}
+  #tblWrap td:first-child::before{content:none}
+}
+
 /* 2024 + quality */
 .vs24 .row{display:flex;gap:1.5rem;margin-top:1rem}
 .vs24 .row div{flex:1}
@@ -830,6 +844,8 @@ setBrand(0);
 /* table */
 document.getElementById('tblBody').innerHTML = [...BRANDS.slice(1), BRANDS[0]].map(b =>
   `<tr><td>${b.name}</td><td>${fmtUSD(b.v26)}</td><td>${fmtUSD(b.v25)}</td><td>+${b.dv.toFixed(1)}%</td><td>${fmtUSD(b.g26)} (${b.m26}%)</td><td>${fmtUSD(b.g25)} (${b.m25}%)</td><td>+${b.dg.toFixed(1)}%</td></tr>`).join('');
+const tblHeads = [...document.querySelectorAll('#tblWrap th')].map(th => th.textContent);
+document.querySelectorAll('#tblBody tr').forEach(tr => [...tr.cells].forEach((td,i) => td.dataset.l = tblHeads[i]));
 const tt = document.getElementById('tblToggle'), tw = document.getElementById('tblWrap');
 tt.onclick = () => { const open = tw.hidden; tw.hidden = !open; tt.setAttribute('aria-expanded', open); tt.textContent = open ? 'Ocultar tabla' : 'Ver tabla completa'; };
 
